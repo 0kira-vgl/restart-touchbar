@@ -1,0 +1,11 @@
+#!/bin/sh
+# Reinicia a Control Strip da Touch Bar (nao precisa de sudo).
+# Se o Claude Buddy estiver aberto, ele e reaberto para voltar a Control Strip.
+buddy=$(/usr/bin/pgrep -x ClaudeBuddy)
+/usr/bin/killall ControlStrip 2>/dev/null
+if [ -n "$buddy" ]; then
+  /usr/bin/killall ClaudeBuddy 2>/dev/null
+  sleep 2
+  /usr/bin/open -g -a "Claude Buddy"
+fi
+exit 0
