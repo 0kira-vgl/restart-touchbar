@@ -1,50 +1,50 @@
 # restart-touchbar
 
-A Touch Bar do seu MacBook travou e os botões de brilho, volume e apps sumiram? Este atalho traz eles de volta sem reiniciar o computador.
+Is your MacBook's Touch Bar stuck, with the brightness, volume and app buttons gone? This keyboard shortcut brings them back without rebooting.
 
-**Atalho: `⌃ Control` + `⌥ Option` + `⌘ Command` + `T`**
+**Shortcut: `⌃ Control` + `⌥ Option` + `⌘ Command` + `T`**
 
-**Antes**
+**Before**
 
-![Touch Bar travada, só com o botão de emoji e o de sugestões](assets/antes.png)
+![Stuck Touch Bar showing only the emoji and suggestions buttons](assets/antes.png)
 
-**Depois**
+**After**
 
-![Touch Bar de volta, com brilho, volume e apps](assets/depois.png)
+![Touch Bar restored, with brightness, volume and apps buttons](assets/depois.png)
 
-## Instalação
+## Install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/0kira-vgl/restart-touchbar/main/install.sh | sh
 ```
 
-Se quiser ler antes de rodar, veja o [install.sh](install.sh). Não usa `sudo`.
+To read it before running, see [install.sh](install.sh). It doesn't use `sudo`.
 
-## O que é instalado
+## What gets installed
 
-| Arquivo | Para quê |
+| File | Purpose |
 | --- | --- |
-| `~/.local/bin/restart-touchbar` | Reinicia a `ControlStrip` |
-| `~/Library/Services/Reiniciar Touch Bar.workflow` | Quick Action ligada ao atalho |
+| `~/.local/bin/restart-touchbar` | Restarts `ControlStrip` |
+| `~/Library/Services/Reiniciar Touch Bar.workflow` | Quick Action bound to the shortcut |
 
-Se o app Claude Buddy estiver aberto, o script também o reabre.
+The Quick Action is named "Reiniciar Touch Bar" ("Restart Touch Bar" in Portuguese). If the Claude Buddy app is running, the script also reopens it.
 
-## Problemas comuns
+## Troubleshooting
 
-- **O atalho não faz nada:** feche e abra o app que está em foco. Depois confira em *System Settings → Keyboard → Keyboard Shortcuts → Services* se "Reiniciar Touch Bar" está marcado. Também é lá que você troca as teclas.
-- **Testar sem o atalho:** rode `~/.local/bin/restart-touchbar`.
-- **A Touch Bar continua travada:** reinicie o processo principal dela (pede a sua senha):
+- **The shortcut does nothing:** quit and reopen the app in focus. Then check that "Reiniciar Touch Bar" is enabled in *System Settings → Keyboard → Keyboard Shortcuts → Services*. You can also change the keys there.
+- **Test without the shortcut:** run `~/.local/bin/restart-touchbar`.
+- **The Touch Bar is still stuck:** restart its main process (asks for your password):
 
   ```bash
   sudo pkill TouchBarServer
   ```
 
-## Desinstalar
+## Uninstall
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/0kira-vgl/restart-touchbar/main/uninstall.sh | sh
 ```
 
-## Onde foi testado
+## Tested on
 
-macOS 26.5.2, em um MacBook com Touch Bar. Em outras versões não foi testado.
+macOS 26.5.2, on a MacBook with Touch Bar. Other versions haven't been tested.
